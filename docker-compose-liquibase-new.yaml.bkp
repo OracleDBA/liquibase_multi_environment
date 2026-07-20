@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: liquibase-postgres
+    environment:
+      POSTGRES_DB: example
+      POSTGRES_USER: liquibase
+      POSTGRES_PASSWORD: liquibase
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      default:
+        aliases:
+          - postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U liquibase -d example"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  liquibase:
+    image: liquibase/liquibase:latest
+    container_name: liquibase-runner
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      LIQUIBASE_COMMAND_URL: jdbc:postgresql://postgres:5432/example
+      LIQUIBASE_COMMAND_USERNAME: liquibase
+      LIQUIBASE_COMMAND_PASSWORD: liquibase
+      LIQUIBASE_COMMAND_CHANGELOG_FILE: changelog-master.xml
+      LIQUIBASE_SEARCH_PATH: /liquibase/changelog
+    volumes:
+      - ./changelog:/liquibase/changelog
+      - ./drivers:/liquibase/lib
+    command: update
+    networks:
+      - default
+
+volumes:
+  postgres-data:
+
+networks:
+  default:
+    name: liquibase_default

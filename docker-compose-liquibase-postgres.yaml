@@ -1,0 +1,40 @@
+#version: '3.8'
+services:
+  liquibase:
+    # Changed from liquibase-secure to the free open-source image
+    image: liquibase/liquibase:latest
+    environment:
+      
+      # Removed LIQUIBASE_LICENSE_KEY since you are using the free version
+      # LIQUIBASE_LICENSE_KEY: "${LIQUIBASE_LICENSE_KEY}"
+      
+      # Automatically downloads the missing PostgreSQL JDBC driver
+      # LIQUIBASE_DOWNLOAD_AUTOLOAD_DRIVERS: "true"
+      
+      LIQUIBASE_COMMAND_URL: "jdbc:postgresql://postgres:5432/example"
+      LIQUIBASE_COMMAND_USERNAME: "liquibase"
+      LIQUIBASE_COMMAND_PASSWORD: "liquibase"
+      LIQUIBASE_SEARCH_PATH: "/liquibase/changelog"
+      LIQUIBASE_COMMAND_CHANGELOG_FILE: "changelog.xml"
+    volumes:
+      - ./changelog:/liquibase/changelog
+      - ./drivers:/liquibase/lib
+    depends_on:
+      postgres:
+        condition: service_healthy # Forces Liquibase to wait until Postgres is fully booted
+    command: update
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: example
+      POSTGRES_USER: liquibase
+      POSTGRES_PASSWORD: liquibase
+    ports:
+      - "5432:5432"
+    # Added a healthcheck so Liquibase knows exactly when Postgres is ready
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U liquibase -d example"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

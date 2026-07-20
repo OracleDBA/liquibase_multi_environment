@@ -1,0 +1,57 @@
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: ${ENVIRONMENT}-postgres
+
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+    networks:
+      default:
+        aliases:
+          - postgres
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  liquibase:
+    image: liquibase/liquibase:latest
+    container_name: liquibase-${ENVIRONMENT}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      LIQUIBASE_COMMAND_URL: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+      LIQUIBASE_COMMAND_USERNAME: ${DB_USER}
+      LIQUIBASE_COMMAND_PASSWORD: ${DB_PASSWORD}
+      LIQUIBASE_COMMAND_CHANGELOG_FILE: ${CHANGELOG_FILE}
+      LIQUIBASE_SEARCH_PATH: /liquibase/changelog
+
+    volumes:
+      - ./changelog:/liquibase/changelog
+      - ./drivers:/liquibase/lib
+
+    command: update
+
+    networks:
+      - default
+
+volumes:
+  postgres-data:
+    name: ${ENVIRONMENT}-postgres-data
+
+networks:
+  default:
+    # name: ${ENVIRONMENT}-liquibase-network
+    
+    name: liquibase-network

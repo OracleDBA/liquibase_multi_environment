@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="
+http://www.liquibase.org/xml/ns/dbchangelog
+http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+
+<changeSet id="005" author="rahil">
+
+
+<comment>
+Add foreign key between emp and dept
+</comment>
+
+
+<addForeignKeyConstraint
+
+baseTableName="emp"
+
+baseColumnNames="dept_id"
+
+constraintName="fk_emp_dept"
+
+referencedTableName="dept"
+
+referencedColumnNames="dept_id"/>
+
+
+<rollback>
+
+<dropForeignKeyConstraint
+
+baseTableName="emp"
+
+constraintName="fk_emp_dept"/>
+
+</rollback>
+
+
+</changeSet>
+
+
+</databaseChangeLog>

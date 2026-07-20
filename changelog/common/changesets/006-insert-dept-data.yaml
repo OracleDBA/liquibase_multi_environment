@@ -1,0 +1,57 @@
+databaseChangeLog:
+
+- changeSet:
+
+    id: 006
+    author: rahil
+
+    comment: Insert department records
+
+
+    changes:
+
+    - insert:
+
+        tableName: dept
+
+        columns:
+
+        - column:
+            name: dept_id
+            valueNumeric: 10
+
+        - column:
+            name: dept_name
+            value: IT
+
+        - column:
+            name: location
+            value: Bangalore
+
+
+    - insert:
+
+        tableName: dept
+
+        columns:
+
+        - column:
+            name: dept_id
+            valueNumeric: 20
+
+        - column:
+            name: dept_name
+            value: HR
+
+        - column:
+            name: location
+            value: Mumbai
+
+
+    rollback:
+
+    - delete:
+
+        tableName: dept
+
+        where: dept_id in (10,20)

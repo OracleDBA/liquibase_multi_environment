@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+<!--    <include file="changesets/001-create-user-table.xml"/>   
+    <include file="changesets/002-create-product-table.xml"/>
+    <include file="changesets/003-add-indexes.xml"/>
+    <include file="changesets/004-create-emp-table.sql"/>
+    -->
+
+       <!--    <include file="common/changesets/001-something.xml"/> -->
+</databaseChangeLog>

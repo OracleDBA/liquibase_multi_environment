@@ -1,0 +1,68 @@
+{
+ "databaseChangeLog":[
+
+  {
+   "changeSet":{
+
+    "id":"007",
+    "author":"rahil",
+
+    "changes":[
+
+
+     {
+      "insert":{
+
+       "tableName":"emp",
+
+       "columns":[
+
+        {
+         "column":{
+          "name":"emp_id",
+          "valueNumeric":101
+         }
+        },
+
+        {
+         "column":{
+          "name":"emp_name",
+          "value":"John"
+         }
+        },
+
+        {
+         "column":{
+          "name":"dept_id",
+          "valueNumeric":10
+         }
+        }
+
+       ]
+
+      }
+     }
+
+
+    ],
+
+
+    "rollback":[
+
+     {
+      "delete":{
+
+       "tableName":"emp",
+
+       "where":"emp_id=101"
+
+      }
+     }
+
+    ]
+
+   }
+  }
+
+ ]
+}

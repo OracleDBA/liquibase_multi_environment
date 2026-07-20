@@ -1,0 +1,47 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: 002
+      author: rahil
+
+      comment: Create employee table
+
+      changes:
+
+        - createTable:
+            tableName: emp
+
+            columns:
+
+              - column:
+                  name: emp_id
+                  type: INT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: emp_name
+                  type: VARCHAR(50)
+
+              - column:
+                  name: job
+                  type: VARCHAR(50)
+
+              - column:
+                  name: salary
+                  type: NUMERIC(10,2)
+
+              - column:
+                  name: hire_date
+                  type: DATE
+
+              - column:
+                  name: dept_id
+                  type: INT
+
+
+      rollback:
+
+        - dropTable:
+            tableName: emp
